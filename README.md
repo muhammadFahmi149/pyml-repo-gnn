@@ -1,10 +1,6 @@
 # Prediksi Keberlanjutan Repositori Open-Source Python Machine Learning di GitHub Menggunakan GraphSAGE pada Graf Hybrid
 
-Proyek UAS Mata Kuliah **Graf Sains Data** (S1 Sains Data, FMIPA Universitas Negeri Surabaya, Gasal 2026/2027).
-
-- **Kelas:** 2023 - C
-- **Ketua:** Muhammad Fahmi Syihab (`23031554218`)
-- **Permasalahan Graf:** *Node Prediction* (Klasifikasi Biner: `Active = 1` vs. `Stale = 0`)
+**Permasalahan Graf:** *Node Prediction* (Klasifikasi Biner: `Active = 1` vs. `Stale = 0`)
 
 ---
 
@@ -39,7 +35,7 @@ pyml-repo-gnn/
 ├── 02b_neo4j_viz_and_graph_b.ipynb         # Uji parameter graf & visualisasi Neo4j
 ├── 02c_eda_graf_hybrid_gsd26.ipynb         # EDA struktur graf hybrid awal
 ├── 03_gnn_experiments_gsd26.ipynb          # Eksperimen pemodelan awal
-├── 04_pipeline_eda_gnn_final.ipynb         # Notebook final bersih: EDA, ENA, Preprocessing & Modeling (simpan dari Colab)
+├── pipeline_eda_gnn.ipynb		    # Notebook final bersih: EDA, ENA, Preprocessing & Modeling (simpan dari Colab)
 ├── data/
 │   ├── repos_raw.csv                       # Data mentah hasil scraping
 │   ├── contributors_raw.csv                # Top-30 kontributor non-bot per repositori
@@ -58,9 +54,8 @@ pyml-repo-gnn/
 
 ## Cara Menjalankan
 
-1. Buka notebook final (`04_pipeline_eda_gnn_final.ipynb`) di Google Colab atau Jupyter.
-2. Pastikan direktori repositori berada di `/content/pyml-repo-gnn` (atau sesuaikan `BASE_DIR` pada sel pertama).
-3. Jalankan seluruh sel secara berurutan; dependensi `torch_geometric` akan terpasang otomatis pada Bagian 5.
+1. Buka notebook final ('pipeline_eda_gnn.ipynb`) di Google Colab atau Jupyter.
+2. Jalankan seluruh sel secara berurutan; dependensi `torch_geometric` akan terpasang otomatis pada Bagian 5.
 
 ---
 
