@@ -1,0 +1,4 @@
+Model,F1_Imputasi,F1_HapusMissing,AUC_Imputasi,AUC_HapusMissing
+MLP,0.7596,0.7487,0.8713,0.8328
+GraphSAGE,0.7479,0.7535,0.8442,0.8475
+WeightedGraphSAGE,0.7582,0.7689,0.8535,0.8441

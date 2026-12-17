@@ -1,0 +1,4 @@
+Model,Macro_F1_32fitur,Macro_F1_NoAge,Selisih_F1,ROC_AUC_NoAge
+MLP,0.7596,0.7402,-0.0194,0.8395
+GraphSAGE,0.7479,0.7123,-0.0356,0.8188
+WeightedGraphSAGE,0.7582,0.6978,-0.0603,0.8168

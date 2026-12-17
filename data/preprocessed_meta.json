@@ -1,0 +1,56 @@
+{
+  "num_nodes": 1033,
+  "num_undirected_edges": 2328,
+  "num_directed_edges": 4656,
+  "num_features": 32,
+  "feature_names": [
+    "num_stars",
+    "num_forks",
+    "num_open_issues",
+    "num_size",
+    "num_repo_age_days",
+    "num_num_contributors",
+    "num_bus_factor",
+    "is_org",
+    "has_wiki",
+    "has_issues",
+    "has_discussions",
+    "lic_MIT",
+    "lic_Apache-2.0",
+    "lic_NONE",
+    "lic_NOASSERTION",
+    "lic_GPL-3.0",
+    "txt_svd_0",
+    "txt_svd_1",
+    "txt_svd_2",
+    "txt_svd_3",
+    "txt_svd_4",
+    "txt_svd_5",
+    "txt_svd_6",
+    "txt_svd_7",
+    "txt_svd_8",
+    "txt_svd_9",
+    "txt_svd_10",
+    "txt_svd_11",
+    "txt_svd_12",
+    "txt_svd_13",
+    "txt_svd_14",
+    "txt_svd_15"
+  ],
+  "top5_licenses_train": [
+    "MIT",
+    "Apache-2.0",
+    "NONE",
+    "NOASSERTION",
+    "GPL-3.0"
+  ],
+  "class_weights_train": [
+    0.7099,
+    1.6913
+  ],
+  "edge_type_counts": {
+    "CO_CONTRIB": 1633,
+    "SHARED_TOPIC": 606,
+    "BOTH": 89
+  }
+}
