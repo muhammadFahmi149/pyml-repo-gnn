@@ -15,13 +15,29 @@ Banyak repositori Python Machine Learning di GitHub berhenti terawat (*stale*) m
 
 ---
 
-## Ringkasan Hasil Evaluasi (3 Random Seed: `42, 43, 44`)
+## Ringkasan Hasil Evaluasi
+
+### 1. Evaluasi Utama 1-Split (3 Random Seed: `42, 43, 44`), Uji Missing Value & Ablasi Umur
 
 | Model | Test Macro-F1 (Imputasi `""`) | Test ROC-AUC (Imputasi `""`) | Test Macro-F1 (Hapus Missing `description`) | Test Macro-F1 (Tanpa `repo_age_days`) |
 |---|---:|---:|---:|---:|
 | **MLP (Baseline)** | `0,7596 ± 0,0012` | `0,8713 ± 0,0047` | `0,7487` | `0,7402` |
 | **GraphSAGE (Standar)** | `0,7479 ± 0,0144` | `0,8442 ± 0,0108` | `0,7535` | `0,7123` |
 | **WeightedGraphSAGE** | `0,7582 ± 0,0131` | `0,8535 ± 0,0076` | **`0,7689`** | `0,6978` |
+
+### 2. Evaluasi Stabilitas *Repeated Stratified 5-Split* (`5 split × 3 seed = 15 run/model`, Anti-Leakage Fit Ulang Penuh)
+
+| Model | Test Macro-F1 (Mean ± Std) | F1 (Val-Thresh) | Test ROC-AUC (Mean ± Std) | Test Accuracy |
+|---|---:|---:|---:|---:|
+| **MLP (Baseline)** | `0,7734 ± 0,0176` | `0,7739` | `0,8652 ± 0,0218` | `81,00%` |
+| **GraphSAGE (Standar)** | `0,7585 ± 0,0175` | `0,7573` | `0,8472 ± 0,0138` | `79,10%` |
+| **WeightedGraphSAGE** | `0,7572 ± 0,0250` | `0,7596` | `0,8466 ± 0,0093` | `79,23%` |
+| **WeightedGraphSAGE + log1p** | **`0,7629 ± 0,0232`** | `0,7561` | **`0,8479 ± 0,0112`** | **`79,77%`** |
+| **WeightedGraphSAGE + ResL2** | `0,7617 ± 0,0233` | `0,7630` | `0,8464 ± 0,0128` | `79,36%` |
+
+- **Uji Signifikansi (*Paired t-test* lintas 5 split, `WeightedGraphSAGE + log1p` vs. `MLP`):** `t = -1,623`, `p = 0,1799 > 0,05` (secara statistik setara, dengan varians ROC-AUC GNN lebih stabil).
+- **Analisis Error 4 Kuadran (`Test = 207`, Seed 42):** `Sama Benar` `156` repo (`avg degree 4,27`, tetangga sekelas `77,2%`), `GNN Menang` `13` repo (`avg degree 6,46`, tetangga sekelas `76,8%`), `MLP Menang` `11` repo (`avg degree 3,27`, tetangga sekelas `50,0%`), `Sama Salah` `27` repo (`avg degree 4,00`, tetangga sekelas `55,5%`).
+- ***Permutation Feature Importance* (`WeightedGraphSAGE + log1p`):** `[Struktur Graf / Edges]` menempati peringkat **#3** (`-0,0621` Macro-F1 saat diacak), tepat di bawah `num_num_contributors` (`-0,1263`) dan `num_repo_age_days` (`-0,0825`).
 
 ---
 
@@ -35,7 +51,7 @@ pyml-repo-gnn/
 ├── 02b_neo4j_viz_and_graph_b.ipynb         # Uji parameter graf & visualisasi Neo4j
 ├── 02c_eda_graf_hybrid_gsd26.ipynb         # EDA struktur graf hybrid awal
 ├── 03_gnn_experiments_gsd26.ipynb          # Eksperimen pemodelan awal
-├── pipeline_eda_gnn.ipynb		    # Notebook final bersih: EDA, ENA, Preprocessing & Modeling (simpan dari Colab)
+├── pipeline_eda_gnn.ipynb                  # Notebook final lengkap: EDA, ENA, Preprocessing, Modeling, 5-Split, Error & Permutation Importance
 ├── data/
 │   ├── repos_raw.csv                       # Data mentah hasil scraping
 │   ├── contributors_raw.csv                # Top-30 kontributor non-bot per repositori
@@ -47,14 +63,14 @@ pyml-repo-gnn/
 └── outputs/
     ├── eda_clean/                          # Visualisasi EDA tabular & graf bersih
     ├── laporan_kemajuan/                   # Graf Full, 3 skenario sampel graf, diagram ontologi & arsitektur
-    └── modeling_clean/                     # Hasil CSV & kurva evaluasi (loss/F1, ROC, CM, ablasi)
+    └── modeling_clean/                     # Hasil CSV & kurva evaluasi (1-split, tuning, 5-split, ablasi, error kuadran & permutation importance)
 ```
 
 ---
 
 ## Cara Menjalankan
 
-1. Buka notebook final ('pipeline_eda_gnn.ipynb`) di Google Colab atau Jupyter.
+1. Buka notebook final (`pipeline_eda_gnn.ipynb`) di Google Colab atau Jupyter.
 2. Jalankan seluruh sel secara berurutan; dependensi `torch_geometric` akan terpasang otomatis pada Bagian 5.
 
 ---

@@ -1,0 +1,25 @@
+repo_id,full_name,y_true,prob_mlp,prob_gnn,degree,same_nbr_pct,kelompok
+541672602,fnnx-ai/falcon,1,0.319,0.617,20,45.0,GNN Menang
+163172448,italo-goncalves/geoML,1,0.302,0.797,15,100.0,GNN Menang
+621316538,skygazer42/ForeSight,1,0.284,0.641,10,50.0,GNN Menang
+252927263,gfo-project/Gradient-Free-Optimizers,1,0.426,0.666,8,87.5,GNN Menang
+754489279,kyegomez/ScreenAI,1,0.341,0.543,7,85.7,GNN Menang
+227720375,benchopt/benchopt,1,0.448,0.608,6,100.0,GNN Menang
+505209,dipy/dipy,1,0.432,0.759,5,60.0,GNN Menang
+309650642,treeverse/dvclive,1,0.493,0.526,5,20.0,GNN Menang
+332661206,bigdata-ustc/EduNLP,0,0.51,0.424,3,100.0,GNN Menang
+92974799,thalesbertaglia/enelvo,1,0.298,0.536,2,50.0,GNN Menang
+285236275,BCG-X-Official/sklearndf,1,0.226,0.537,1,100.0,GNN Menang
+635244828,ipc-lab/kaira,1,0.35,0.578,1,100.0,GNN Menang
+775226241,qualcomm/ai-hub-apps,1,0.422,0.693,1,100.0,GNN Menang
+607473655,Correr-Zhou/RepMode,0,0.24,0.571,20,50.0,MLP Menang
+207873236,mlcommons/mlcube,0,0.24,0.65,3,33.3,MLP Menang
+414609779,modernatx/seqlike,0,0.235,0.552,3,66.7,MLP Menang
+221019945,sergioburdisso/pyss3,0,0.136,0.627,2,0.0,MLP Menang
+362450413,RichardObi/medigan,0,0.437,0.537,2,100.0,MLP Menang
+112527552,mackelab/delfi,0,0.282,0.612,1,0.0,MLP Menang
+392608177,sberbank-ai-lab/RePlay,0,0.42,0.716,1,0.0,MLP Menang
+400139608,NITRO-AI/NitroFE,0,0.28,0.585,1,100.0,MLP Menang
+417963220,greppo-io/greppo,0,0.168,0.767,1,0.0,MLP Menang
+428860719,lanl/hippynn,1,0.592,0.41,1,100.0,MLP Menang
+729633680,rick12000/confopt,0,0.317,0.574,1,100.0,MLP Menang

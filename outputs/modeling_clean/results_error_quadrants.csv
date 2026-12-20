@@ -1,0 +1,5 @@
+kelompok,jumlah,avg_degree,avg_same_nbr_pct
+Sama Benar,156,4.27,77.2
+GNN Menang,13,6.46,76.8
+MLP Menang,11,3.27,50.0
+Sama Salah,27,4.0,55.5

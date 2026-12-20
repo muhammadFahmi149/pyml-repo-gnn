@@ -1,0 +1,5 @@
+Konfigurasi,Val_F1,Test_Macro_F1,Test_Macro_F1_Std,Test_ROC_AUC,Test_Acc
+WeightedGraphSAGE Awal,0.794,0.7582,0.0131,0.8535,78.9
+W-SAGE + log1p(edge_weight),0.7915,0.7695,0.0169,0.8456,80.35
+W-SAGE + Residual L2 + Head,0.7845,0.7613,0.0073,0.849,79.39
+W-SAGE ResL2 + log1p (hidden=32),0.7986,0.7271,0.0094,0.8235,76.65
